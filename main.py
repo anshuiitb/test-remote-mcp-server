@@ -3,14 +3,19 @@ import os
 import aiosqlite  # Changed: sqlite3 → aiosqlite
 
 
-# import tempfile
+import tempfile
 # # Use temporary directory which should be writable
 # TEMP_DIR = tempfile.gettempdir()
 # DB_PATH = os.path.join(TEMP_DIR, "expenses.db")
 
-DB_PATH = os.path.join(os.path.dirname(__file__), "expenses.db")
 CATEGORIES_PATH = os.path.join(os.path.dirname(__file__), "categories.json")
-
+BASE_DIR = os.path.dirname(__file__)
+if BASE_DIR == "/app":
+    # Use the cloud container's writable temporary directory
+    DB_PATH = os.path.join(tempfile.gettempdir(), "expenses.db")
+else:
+    # Use your local project folder when running on your PC
+    DB_PATH = os.path.join(BASE_DIR, "expenses.db")
 print(f"Database path: {DB_PATH}")
 
 mcp = FastMCP("ExpenseTracker")
